@@ -28,6 +28,14 @@
 on post-fs
     wait_for_prop vendor.sys.listeners.registered true
 
+# Logger
+service boot_log /system/bin/logcat -b all -D -f /metadata/boot_log.txt
+    class main
+    user root
+    group root system
+    disabled
+    oneshot
+ 
 on boot
 	# Set permission for double tap to wake support
     chmod 0660 /sys/touchpanel/double_tap
@@ -89,6 +97,8 @@ on boot
     # Thermal
     chmod 0770 /sys/class/power_supply/battery/device/thermalcall
     chown system system /sys/class/power_supply/battery/device/thermalcall
+
+    start boot_log
 
 # Workaround for camera HAL can not read sys property
 on property:sys.camera.face.unlock=*
