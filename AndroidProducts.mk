@@ -1,7 +1,7 @@
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/spark_lavender.mk
+    $(LOCAL_DIR)/conquer_lavender.mk
 
 COMMON_LUNCH_CHOICES := \
-    spark_lavender-user \
-    spark_lavender-userdebug \
-    spark_lavender-eng
+    conquer_lavender-user \
+    conquer_lavender-userdebug \
+    conquer_lavender-eng
